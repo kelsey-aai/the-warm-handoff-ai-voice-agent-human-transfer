@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+websockets>=14
+python-dotenv
+twilio
+numpy
+# audioop was removed from the stdlib in Python 3.13; this is a drop-in backport
+audioop-lts; python_version >= "3.13"
