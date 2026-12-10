@@ -1,3 +1,5 @@
+> **Archived.** This repo is archived and no longer maintained. It is built on the deprecated Voice Agent API. For the current approach, see [how to transfer a voice agent call to a human](https://www.assemblyai.com/blog/voice-agent-transfer-to-human).
+
 # The warm handoff: transferring an AI voice agent to a human without dropping context
 
 Companion code for the tutorial **"The warm handoff: transferring an AI voice agent to a human without dropping context."**
