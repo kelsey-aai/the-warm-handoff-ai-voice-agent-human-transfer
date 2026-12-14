@@ -55,7 +55,8 @@ async def media_stream(twilio_ws: WebSocket):
     await twilio_ws.accept()
     state = {"stream_sid": None, "call_sid": None, "speaking": False,
              "dropping": False, "transfer": None, "reply": None}
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    messages = [{"role": "system", "content": SYSTEM_PROMPT
+                 + f'\n\nYou have already greeted the caller with: "{GREETING}"'}]
 
     async with websockets.connect(STT_URL, additional_headers=AUTH) as stt_ws, \
                websockets.connect(TTS_URL, additional_headers=AUTH) as tts_ws, \
@@ -115,7 +116,6 @@ async def media_stream(twilio_ws: WebSocket):
                 if kind == "start":
                     state["stream_sid"] = event["start"]["streamSid"]
                     state["call_sid"] = event["start"]["callSid"]
-                    messages.append({"role": "assistant", "content": GREETING})
                     await speak(GREETING)
                 elif kind == "media":
                     buffer += base64.b64decode(event["media"]["payload"])
